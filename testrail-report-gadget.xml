@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Module>
+  <ModulePrefs title="TestRail HTML Report" height="900">
+    <OptionalFeature name="gadget-directory"/>
+  </ModulePrefs>
+
+  <UserPref name="reportUrl" display_name="https://raw.githubusercontent.com/dhruvmalikVH/testrail-gadgets/refs/heads/main/index.html" required="true"/>
+
+  <Content type="html">
+    <![CDATA[
+      <iframe 
+        src="__UP_reportUrl__" 
+        width="100%" 
+        height="900px" 
+        frameborder="0"
+      ></iframe>
+    ]]>
+  </Content>
+</Module>
