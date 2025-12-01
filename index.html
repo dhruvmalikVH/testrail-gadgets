@@ -1,0 +1,1406 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>	
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+				<link type="text/css" rel="stylesheet" href="styles/reset.css"
+			media="all" />
+			<link type="text/css" rel="stylesheet" href="styles/view.css"
+			media="all" />
+			<link type="text/css" rel="stylesheet" href="styles/print.css"
+			media="print" />
+							<script type="text/javascript" src="js/jquery.js"></script>
+				<script type="text/javascript" src="js/highcharts.js"></script>
+			</head>
+<body style="min-width: 960px">
+<div id="content">
+<div id="header">
+<img class="logo" src="data:image/png;base64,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" alt="TestRail QA" /><h1>Blood Slip Digitisation_Testing Progress_1/12/2025 2:38 PM</h1>
+<p class="comment bottom">Project: VPS Modernisation<br />By Dhruv Malik, 1/12/2025 2:39 PM</p>
+</div>
+
+
+
+<script type="text/javascript">
+$(function () {
+	$(document).ready(function() {
+		Highcharts.setOptions({
+			chart: {
+				style: {
+					fontSize: '14px',
+					fontFamily: 'Barlow, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;'
+				}
+			},
+			title: {
+				useHTML: true,
+				style: {
+					fontSize: '15px'
+				}
+			},
+			credits: {
+				enabled: false
+			},
+			xAxis: {
+				gridLineColor: '#d2e2ed',
+				gridLineWidth: 0,
+				lineWidth: 1,
+				lineColor: '#C0C0C0',
+				labels: {
+					useHTML: true,
+					style: {
+						fontSize: '14px'
+					}
+				}
+			},
+			yAxis: {
+				gridLineColor: '#d2e2ed',
+				gridLineWidth: 1,
+				lineWidth: 1,
+				lineColor: '#C0C0C0',
+				labels: {
+					useHTML: true,
+					style: {
+						fontSize: '14px'
+					}
+				}
+			},
+			plotOptions: {
+				series: {
+					animation: false,
+					shadow: false,
+					lineWidth: 2,
+					marker: {
+						enabled: false
+					},
+					events: {
+						legendItemClick: function () 
+						{
+							return false; 
+						}
+					},
+					states: {
+						hover: {
+							enabled: false
+						}
+					}
+				},
+				pie: {
+					showInLegend: true,
+					dataLabels: {
+						enabled: true,
+						color: '#000000',
+						connectorColor: '#000000',
+						distance: 20,
+						formatter: function() {
+							return Math.round(this.percentage) +' %';
+						}
+					},
+					point: {
+						events: {
+							legendItemClick: function () 
+							{
+								return false; 
+							}
+						}
+					},
+					states: {
+						hover: {
+							enabled: false
+						}
+					}
+				}
+			},
+			tooltip: {
+				enabled: true,
+				useHTML: true,
+				style: {
+					padding: '4px',
+					fontSize: '14px'
+				}
+			},
+			legend: {
+				useHTML: true,
+				itemStyle: {
+					fontSize: '14px',
+					cursor: 'default'
+				}
+			}
+		});
+	});
+});
+</script>
+
+
+																																										
+	
+
+<div class="chartContainer" style="height: 230px; width: 900px; margin-bottom: 1em">
+	<div class="chartColumn" style="width: 230px">
+		<div id="statusChart" style="height: 230px; width: 230px"></div>
+	</div>
+		<div class="chartColumn" style="width: 550px">
+		<div style="display: table; margin: 0 auto; padding: 0 2em">
+			
+
+
+	<div style="padding-top: 1.75em">
+<div class="legendColumn" style="min-width: 225px; width: 50%">
+	<div style="padding-right: 1em">
+										<div class="legendEntry" style="height: auto">
+			<div class="icon">
+				<div style="width: 100%; background: #95d96d"></div>
+			</div>
+			<div style="margin-left: 35px">
+				<div class="title">60 Passed</div>
+				<div class="description">100% set to Passed</div>
+			</div>
+		</div>
+											<div class="legendEntry" style="height: auto">
+			<div class="icon">
+				<div style="width: 100%; background: #d0d0d0"></div>
+			</div>
+			<div style="margin-left: 35px">
+				<div class="title">0 Blocked</div>
+				<div class="description">0% set to Blocked</div>
+			</div>
+		</div>
+											<div class="legendEntry" style="height: auto">
+			<div class="icon">
+				<div style="width: 100%; background: #edee80"></div>
+			</div>
+			<div style="margin-left: 35px">
+				<div class="title">0 Retest</div>
+				<div class="description">0% set to Retest</div>
+			</div>
+		</div>
+											<div class="legendEntry" style="height: auto">
+			<div class="icon">
+				<div style="width: 100%; background: #f1888f"></div>
+			</div>
+			<div style="margin-left: 35px">
+				<div class="title">0 Failed</div>
+				<div class="description">0% set to Failed</div>
+			</div>
+		</div>
+													</div>
+			</div>
+			<div class="legendColumn" style="min-width: 225px; width: 50%">
+				<div style="padding-left: 1em">
+				<div class="legendEntry" style="height: auto">
+			<div class="icon">
+				<div style="width: 100%; background: #a382ff"></div>
+			</div>
+			<div style="margin-left: 35px">
+				<div class="title">0 Not Applicable</div>
+				<div class="description">0% set to Not Applicable</div>
+			</div>
+		</div>
+											<div class="legendEntry" style="height: auto">
+			<div class="icon">
+				<div style="width: 100%; background: #ff9d47"></div>
+			</div>
+			<div style="margin-left: 35px">
+				<div class="title">0 Skip</div>
+				<div class="description">0% set to Skip</div>
+			</div>
+		</div>
+				</div>
+</div>
+</div>		</div>
+	</div>
+	<div class="chartColumn" style="width: 120px">
+		<div class="percentContainer">
+		<div class="percent" style="padding-top: 4em">
+		<div class="title">100%</div>
+		<div class="description">passed</div>
+	</div>
+			<div class="percentNote secondary" style="line-height: 130%">
+			0 / 60 untested (0%).		</div>
+	</div>	</div>
+</div>
+
+<script type="text/javascript">
+var chart_status;
+
+$(function() {
+	$(document).ready(function() {
+		chart_status = new Highcharts.Chart({
+			chart: {
+				renderTo: 'statusChart',
+				margin: [0, 0, 15, 0]
+			},
+			tooltip: {
+								formatter: function() {
+					return '<b>'+ this.point.name +'</b><br/>'+
+						this.y + ' (' +
+						Math.round(this.percentage) + '%)';
+				}
+			},
+			title: {
+				text: null,
+				enabled: false
+			},
+			legend: {
+				enabled: false
+			},
+			plotOptions: {
+				pie: {
+					dataLabels: {
+						enabled: false
+					}
+				}
+			},
+			series: [{
+				type: 'pie',
+				data: [
+																							{
+						name: "Passed",
+						y: 60,
+						color: '#95d96d'
+					},
+																								{
+						name: "Blocked",
+						y: 0,
+						color: '#d0d0d0'
+					},
+																								{
+						name: "Untested",
+						y: 0,
+						color: '#eaeaea'
+					},
+																								{
+						name: "Retest",
+						y: 0,
+						color: '#edee80'
+					},
+																								{
+						name: "Failed",
+						y: 0,
+						color: '#f1888f'
+					},
+																								{
+						name: "Not Applicable",
+						y: 0,
+						color: '#a382ff'
+					},
+																								{
+						name: "Skip",
+						y: 0,
+						color: '#ff9d47'
+					},
+																																																																																							]
+			}]
+		});
+	});
+});
+</script>
+
+
+<h1 class="top"><img class="right noPrint" src="images/report-assets/help.svg" width="16" height="16" alt="" title="Shows the test runs of this report." />Test Runs</h1>
+			
+
+
+	<div class="dateSection ">
+		<span class="title">Friday, 21 November 2025</span>
+	</div>
+	<table class="grid" style="margin-bottom: 2em">
+		<colgroup>
+			<col class="icon"></col>
+			<col></col>
+			<col style="width: 200px"></col>
+			<col style="width: 200px"></col>
+												<col class="percent"></col>
+								</colgroup>
+										<tr class="odd" id="run-1783">
+				<td class="icon">
+										<img src="images/report-assets/run16.svg"
+						width="16" height="16" alt="" />
+									</td>
+				<td>
+						
+												<a target="_top" href="http://au-app076/testrail/index.php?/runs/view/1783">VE-1252: Bloodslip Digitisation - Save/retrieve form data + dB table reference data</a>
+														
+															
+				</td>
+				<td>
+																															<a target="_top" href="http://au-app076/testrail/index.php?/plans/view/1781">Project 04 - Blood Slip Digitisation</a>
+																						</td>
+				<td>
+																															<a target="_top" href="http://au-app076/testrail/index.php?/milestones/view/40">VPS Sprint 11</a>
+																						</td>
+																<td class="secondary percent percentSmall">
+						<strong>100%</strong>	
+				</td>
+											</tr>
+			</table>
+				<div class="dateSection ">
+		<span class="title">Friday, 7 November 2025</span>
+	</div>
+	<table class="grid" style="margin-bottom: 2em">
+		<colgroup>
+			<col class="icon"></col>
+			<col></col>
+			<col style="width: 200px"></col>
+			<col style="width: 200px"></col>
+												<col class="percent"></col>
+								</colgroup>
+										<tr class="odd" id="run-1782">
+				<td class="icon">
+										<img src="images/report-assets/run16.svg"
+						width="16" height="16" alt="" />
+									</td>
+				<td>
+						
+												<a target="_top" href="http://au-app076/testrail/index.php?/runs/view/1782">VE-1251: Bloodslip Digitisation - Client changes / new button and validation</a>
+														
+															
+				</td>
+				<td>
+																															<a target="_top" href="http://au-app076/testrail/index.php?/plans/view/1781">Project 04 - Blood Slip Digitisation</a>
+																						</td>
+				<td>
+																															<a target="_top" href="http://au-app076/testrail/index.php?/milestones/view/40">VPS Sprint 11</a>
+																						</td>
+																<td class="secondary percent percentSmall">
+						<strong>100%</strong>	
+				</td>
+											</tr>
+			</table>
+				
+
+
+			<h1><img class="right noPrint" src="images/report-assets/help.svg" width="16" height="16" alt="" title="Shows the tests and their current statuses for the selected test runs." />Tests &amp; Results</h1>
+														<h2>
+				VE-1252: Bloodslip Digitisation - Save/retrieve form data + dB table reference data							</h2>
+						
+		<h3><span class="chapter">1.</span>
+	VE-1252: Bloodslip Digitisation - Save/retrieve form data + dB table reference data	<span class="secondary">(34)</span>
+	</h3>
+				<table class="grid">
+	<colgroup>
+					<col style="width: 75px"></col>
+					<col style="width: 125px"></col>
+					<col></col>
+					<col style="width: 125px"></col>
+					<col style="width: 125px"></col>
+		<col style="width: 125px"></col>	</colgroup>
+	<tr class="header">
+					<th>ID</th>
+				<th>Section</th>
+				<th>Title</th>
+				<th>Tested By</th>
+				<th>Defects All</th>
+	<th>Status</th>	</tr>
+											<tr class="odd">
+								<td class="id">
+							<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154206">T154206</a>
+					</td>
+							<td class="sub">
+										VE-1252: Bloodslip Digitisation - Save/retrieve form data + dB table reference data					</td>
+					<td>
+					<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154206">TC001_To verify UI, Look and Feel of the Blood Request Details window is as per Requirements.</a>
+				</td>
+												<td class="sub">
+							Dhruv M.					</td>
+																		<td class="sub">
+					</td>
+		<td><span class="statusBox" style="background: #65bb63; color: #ffffff">Passed</span></td>
+			</tr>
+													<tr class="even">
+								<td class="id">
+							<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154207">T154207</a>
+					</td>
+							<td class="sub">
+										VE-1252: Bloodslip Digitisation - Save/retrieve form data + dB table reference data					</td>
+					<td>
+					<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154207">TC002_To verify the field labels under Patient Details section on Blood Request Details window.</a>
+				</td>
+												<td class="sub">
+							Dhruv M.					</td>
+																		<td class="sub">
+					</td>
+		<td><span class="statusBox" style="background: #65bb63; color: #ffffff">Passed</span></td>
+			</tr>
+													<tr class="odd">
+								<td class="id">
+							<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154208">T154208</a>
+					</td>
+							<td class="sub">
+										VE-1252: Bloodslip Digitisation - Save/retrieve form data + dB table reference data					</td>
+					<td>
+					<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154208">TC003_To verify the field data under Patient Details section on Blood Request Details window is fetched and shown correctly from VPS.</a>
+				</td>
+												<td class="sub">
+							Dhruv M.					</td>
+																																												<td class="sub">
+																									<a target="_blank" href="http://jira.virt.com.au/browse/VE-1284">VE-1284</a>									</td>
+		<td><span class="statusBox" style="background: #65bb63; color: #ffffff">Passed</span></td>
+			</tr>
+													<tr class="even">
+								<td class="id">
+							<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154209">T154209</a>
+					</td>
+							<td class="sub">
+										VE-1252: Bloodslip Digitisation - Save/retrieve form data + dB table reference data					</td>
+					<td>
+					<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154209">TC004_To verify the field labels under Billing Details section on Blood Request Details window.</a>
+				</td>
+												<td class="sub">
+							Dhruv M.					</td>
+																																												<td class="sub">
+																									<a target="_blank" href="http://jira.virt.com.au/browse/VE-1301">VE-1301</a>									</td>
+		<td><span class="statusBox" style="background: #65bb63; color: #ffffff">Passed</span></td>
+			</tr>
+													<tr class="odd">
+								<td class="id">
+							<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154210">T154210</a>
+					</td>
+							<td class="sub">
+										VE-1252: Bloodslip Digitisation - Save/retrieve form data + dB table reference data					</td>
+					<td>
+					<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154210">TC005_To verify the auto selection of fields under Billing Details section on Blood Request Details window.</a>
+				</td>
+												<td class="sub">
+							Dhruv M.					</td>
+																		<td class="sub">
+					</td>
+		<td><span class="statusBox" style="background: #65bb63; color: #ffffff">Passed</span></td>
+			</tr>
+													<tr class="even">
+								<td class="id">
+							<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154211">T154211</a>
+					</td>
+							<td class="sub">
+										VE-1252: Bloodslip Digitisation - Save/retrieve form data + dB table reference data					</td>
+					<td>
+					<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154211">TC006_To verify the fields under Tests Required section on Blood Request Details window.</a>
+				</td>
+												<td class="sub">
+							Dhruv M.					</td>
+																		<td class="sub">
+					</td>
+		<td><span class="statusBox" style="background: #65bb63; color: #ffffff">Passed</span></td>
+			</tr>
+													<tr class="odd">
+								<td class="id">
+							<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154212">T154212</a>
+					</td>
+							<td class="sub">
+										VE-1252: Bloodslip Digitisation - Save/retrieve form data + dB table reference data					</td>
+					<td>
+					<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154212">TC007_To verify the fields under Tests Requested fields should be selectable and user should be able to enter free text(100 characters and all types allowed) in Other checkbox.</a>
+				</td>
+												<td class="sub">
+							Dhruv M.					</td>
+																		<td class="sub">
+					</td>
+		<td><span class="statusBox" style="background: #65bb63; color: #ffffff">Passed</span></td>
+			</tr>
+													<tr class="even">
+								<td class="id">
+							<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154213">T154213</a>
+					</td>
+							<td class="sub">
+										VE-1252: Bloodslip Digitisation - Save/retrieve form data + dB table reference data					</td>
+					<td>
+					<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154213">TC008_To verify the fields under Additional Details section on Blood Request Details window.</a>
+				</td>
+												<td class="sub">
+							Dhruv M.					</td>
+																		<td class="sub">
+					</td>
+		<td><span class="statusBox" style="background: #65bb63; color: #ffffff">Passed</span></td>
+			</tr>
+													<tr class="odd">
+								<td class="id">
+							<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154214">T154214</a>
+					</td>
+							<td class="sub">
+										VE-1252: Bloodslip Digitisation - Save/retrieve form data + dB table reference data					</td>
+					<td>
+					<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154214">TC009_To verify that the user should be able to enter free text(100 characters and all types allowed) in Clinical Notes(Optional) field under Additional Details section on Blood Request Details window.</a>
+				</td>
+												<td class="sub">
+							Dhruv M.					</td>
+																		<td class="sub">
+					</td>
+		<td><span class="statusBox" style="background: #65bb63; color: #ffffff">Passed</span></td>
+			</tr>
+													<tr class="even">
+								<td class="id">
+							<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154215">T154215</a>
+					</td>
+							<td class="sub">
+										VE-1252: Bloodslip Digitisation - Save/retrieve form data + dB table reference data					</td>
+					<td>
+					<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154215">TC010_To verify the presence of 2 buttons on Blood Request Details window - Prepare and Close.</a>
+				</td>
+												<td class="sub">
+							Dhruv M.					</td>
+																		<td class="sub">
+					</td>
+		<td><span class="statusBox" style="background: #65bb63; color: #ffffff">Passed</span></td>
+			</tr>
+													<tr class="odd">
+								<td class="id">
+							<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154216">T154216</a>
+					</td>
+							<td class="sub">
+										VE-1252: Bloodslip Digitisation - Save/retrieve form data + dB table reference data					</td>
+					<td>
+					<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154216">TC011_To verify the Billing Type checkboxes when
+
+1. Patient has Non Medicare field ticked in Patient Details -&gt; Billing Details tab,
+2. User selects confirmed Blood Collection(Treatment) or (Pregnancy) appt.</a>
+				</td>
+												<td class="sub">
+							Dhruv M.					</td>
+																		<td class="sub">
+					</td>
+		<td><span class="statusBox" style="background: #65bb63; color: #ffffff">Passed</span></td>
+			</tr>
+													<tr class="even">
+								<td class="id">
+							<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154217">T154217</a>
+					</td>
+							<td class="sub">
+										VE-1252: Bloodslip Digitisation - Save/retrieve form data + dB table reference data					</td>
+					<td>
+					<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154217">TC012_To verify the Billing Type checkboxes when
+
+1. Patient has Non Medicare field ticked in Patient Details -&gt; Billing Details tab,
+2. User selects confirmed Blood Collection(Repeat Beta) appt.</a>
+				</td>
+												<td class="sub">
+							Dhruv M.					</td>
+																		<td class="sub">
+					</td>
+		<td><span class="statusBox" style="background: #65bb63; color: #ffffff">Passed</span></td>
+			</tr>
+													<tr class="odd">
+								<td class="id">
+							<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154218">T154218</a>
+					</td>
+							<td class="sub">
+										VE-1252: Bloodslip Digitisation - Save/retrieve form data + dB table reference data					</td>
+					<td>
+					<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154218">TC013_To verify that if
+
+1. Patient has Medicare field ticked in Patient Details -&gt; Billing Details tab,
+2. User selects confirmed Blood Collection(Repeat Beta) or (Pregnancy) appt.</a>
+				</td>
+												<td class="sub">
+							Dhruv M.					</td>
+																																												<td class="sub">
+																									<a target="_blank" href="http://jira.virt.com.au/browse/VE-1292">VE-1292</a>									</td>
+		<td><span class="statusBox" style="background: #65bb63; color: #ffffff">Passed</span></td>
+			</tr>
+													<tr class="even">
+								<td class="id">
+							<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154219">T154219</a>
+					</td>
+							<td class="sub">
+										VE-1252: Bloodslip Digitisation - Save/retrieve form data + dB table reference data					</td>
+					<td>
+					<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154219">TC014_To verify that if
+
+1. Patient has Medicare field ticked in Patient Details -&gt; Billing Details tab,
+2. User selects confirmed Blood Collection(Treatment) appt</a>
+				</td>
+												<td class="sub">
+							Dhruv M.					</td>
+																																																																<td class="sub">
+																									<a target="_blank" href="http://jira.virt.com.au/browse/VE-1304">VE-1304</a>, <a target="_blank" href="http://jira.virt.com.au/browse/VE-1292">VE-1292</a>									</td>
+		<td><span class="statusBox" style="background: #65bb63; color: #ffffff">Passed</span></td>
+			</tr>
+													<tr class="odd">
+								<td class="id">
+							<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154220">T154220</a>
+					</td>
+							<td class="sub">
+										VE-1252: Bloodslip Digitisation - Save/retrieve form data + dB table reference data					</td>
+					<td>
+					<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154220">TC015_To verify that if Treatment Clinician field in VPS for the treatment of selected appt is blank, and user clicks on Generate Blood Slip button.</a>
+				</td>
+												<td class="sub">
+							Dhruv M.					</td>
+																		<td class="sub">
+					</td>
+		<td><span class="statusBox" style="background: #65bb63; color: #ffffff">Passed</span></td>
+			</tr>
+													<tr class="even">
+								<td class="id">
+							<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154221">T154221</a>
+					</td>
+							<td class="sub">
+										VE-1252: Bloodslip Digitisation - Save/retrieve form data + dB table reference data					</td>
+					<td>
+					<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154221">TC016_To verify that if Treatment Centre field in VPS for the treatment of selected appt is blank, and user clicks on Generate Blood Slip button.</a>
+				</td>
+												<td class="sub">
+							Dhruv M.					</td>
+																		<td class="sub">
+					</td>
+		<td><span class="statusBox" style="background: #65bb63; color: #ffffff">Passed</span></td>
+			</tr>
+													<tr class="odd">
+								<td class="id">
+							<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154222">T154222</a>
+					</td>
+							<td class="sub">
+										VE-1252: Bloodslip Digitisation - Save/retrieve form data + dB table reference data					</td>
+					<td>
+					<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154222">TC017_To verify that if Provider Number for Requesting Clinician in missing in VPS for selected appt is blank, and user clicks on Generate Blood Slip button.</a>
+				</td>
+												<td class="sub">
+							Dhruv M.					</td>
+																																																																<td class="sub">
+																									<a target="_blank" href="http://jira.virt.com.au/browse/VE-1284">VE-1284</a>, <a target="_blank" href="http://jira.virt.com.au/browse/VE-1306">VE-1306</a>									</td>
+		<td><span class="statusBox" style="background: #65bb63; color: #ffffff">Passed</span></td>
+			</tr>
+													<tr class="even">
+								<td class="id">
+							<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154224">T154224</a>
+					</td>
+							<td class="sub">
+										VE-1252: Bloodslip Digitisation - Save/retrieve form data + dB table reference data					</td>
+					<td>
+					<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154224">TC019_To verify that if user does not select any Billing Type checkbox, and user clicks on Generate Blood Slip button.</a>
+				</td>
+												<td class="sub">
+							Dhruv M.					</td>
+																																												<td class="sub">
+																									<a target="_blank" href="http://jira.virt.com.au/browse/VE-1306">VE-1306</a>									</td>
+		<td><span class="statusBox" style="background: #65bb63; color: #ffffff">Passed</span></td>
+			</tr>
+													<tr class="odd">
+								<td class="id">
+							<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154225">T154225</a>
+					</td>
+							<td class="sub">
+										VE-1252: Bloodslip Digitisation - Save/retrieve form data + dB table reference data					</td>
+					<td>
+					<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154225">TC020_To verify that if user does not select any Tests Requested checkbox, and user clicks on Generate Blood Slip button.</a>
+				</td>
+												<td class="sub">
+							Dhruv M.					</td>
+																																												<td class="sub">
+																									<a target="_blank" href="http://jira.virt.com.au/browse/VE-1302">VE-1302</a>									</td>
+		<td><span class="statusBox" style="background: #65bb63; color: #ffffff">Passed</span></td>
+			</tr>
+													<tr class="even">
+								<td class="id">
+							<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154226">T154226</a>
+					</td>
+							<td class="sub">
+										VE-1252: Bloodslip Digitisation - Save/retrieve form data + dB table reference data					</td>
+					<td>
+					<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154226">TC021_To verify that if user selects Free Text Tests Requested checkbox but does not enter free text, and user clicks on Generate Blood Slip button.</a>
+				</td>
+												<td class="sub">
+							Dhruv M.					</td>
+																																												<td class="sub">
+																									<a target="_blank" href="http://jira.virt.com.au/browse/VE-1306">VE-1306</a>									</td>
+		<td><span class="statusBox" style="background: #65bb63; color: #ffffff">Passed</span></td>
+			</tr>
+													<tr class="odd">
+								<td class="id">
+							<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154227">T154227</a>
+					</td>
+							<td class="sub">
+										VE-1252: Bloodslip Digitisation - Save/retrieve form data + dB table reference data					</td>
+					<td>
+					<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154227">TC022_To verify that when user clicks Close button on Blood Request Details window after editing.</a>
+				</td>
+												<td class="sub">
+							Dhruv M.					</td>
+																																												<td class="sub">
+																									<a target="_blank" href="http://jira.virt.com.au/browse/VE-1303">VE-1303</a>									</td>
+		<td><span class="statusBox" style="background: #65bb63; color: #ffffff">Passed</span></td>
+			</tr>
+													<tr class="even">
+								<td class="id">
+							<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154228">T154228</a>
+					</td>
+							<td class="sub">
+										VE-1252: Bloodslip Digitisation - Save/retrieve form data + dB table reference data					</td>
+					<td>
+					<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154228">TC023_To verify that when user clicks Prepare Button on Blood Request Details window and all validations pass.</a>
+				</td>
+												<td class="sub">
+							Dhruv M.					</td>
+																		<td class="sub">
+					</td>
+		<td><span class="statusBox" style="background: #65bb63; color: #ffffff">Passed</span></td>
+			</tr>
+													<tr class="odd">
+								<td class="id">
+							<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154229">T154229</a>
+					</td>
+							<td class="sub">
+										VE-1252: Bloodslip Digitisation - Save/retrieve form data + dB table reference data					</td>
+					<td>
+					<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154229">TC024_To verify that when another user clicks Prepare Button on Blood Request Details window and all validations pass for the appointment.</a>
+				</td>
+												<td class="sub">
+							Dhruv M.					</td>
+																		<td class="sub">
+					</td>
+		<td><span class="statusBox" style="background: #65bb63; color: #ffffff">Passed</span></td>
+			</tr>
+													<tr class="even">
+								<td class="id">
+							<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154230">T154230</a>
+					</td>
+							<td class="sub">
+										VE-1252: Bloodslip Digitisation - Save/retrieve form data + dB table reference data					</td>
+					<td>
+					<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154230">TC025_To verify that when user edits any of the fields in VPS Patient data and check it gets updated in Blood Request Details window.</a>
+				</td>
+												<td class="sub">
+							Dhruv M.					</td>
+																																												<td class="sub">
+																									<a target="_blank" href="http://jira.virt.com.au/browse/VE-1289">VE-1289</a>									</td>
+		<td><span class="statusBox" style="background: #65bb63; color: #ffffff">Passed</span></td>
+			</tr>
+													<tr class="odd">
+								<td class="id">
+							<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154231">T154231</a>
+					</td>
+							<td class="sub">
+										VE-1252: Bloodslip Digitisation - Save/retrieve form data + dB table reference data					</td>
+					<td>
+					<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154231">TC026_To verify that when patient has overseas address/phone number, its fetched correctly and displayed in Blood Request Details screen.</a>
+				</td>
+												<td class="sub">
+							Dhruv M.					</td>
+																		<td class="sub">
+					</td>
+		<td><span class="statusBox" style="background: #65bb63; color: #ffffff">Passed</span></td>
+			</tr>
+													<tr class="even">
+								<td class="id">
+							<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154232">T154232</a>
+					</td>
+							<td class="sub">
+										VE-1252: Bloodslip Digitisation - Save/retrieve form data + dB table reference data					</td>
+					<td>
+					<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154232">TC027_To verify that when patient has long address, its fetched correctly and displayed in Blood Request Details screen.</a>
+				</td>
+												<td class="sub">
+							Dhruv M.					</td>
+																																												<td class="sub">
+																									<a target="_blank" href="http://jira.virt.com.au/browse/VE-1291">VE-1291</a>									</td>
+		<td><span class="statusBox" style="background: #65bb63; color: #ffffff">Passed</span></td>
+			</tr>
+													<tr class="odd">
+								<td class="id">
+							<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154234">T154234</a>
+					</td>
+							<td class="sub">
+										VE-1252: Bloodslip Digitisation - Save/retrieve form data + dB table reference data					</td>
+					<td>
+					<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154234">TC028_To verify that when patient has multiple addresses, current postal address is fetched correctly and displayed in Blood Request Details screen.</a>
+				</td>
+												<td class="sub">
+							Dhruv M.					</td>
+																		<td class="sub">
+					</td>
+		<td><span class="statusBox" style="background: #65bb63; color: #ffffff">Passed</span></td>
+			</tr>
+													<tr class="even">
+								<td class="id">
+							<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154235">T154235</a>
+					</td>
+							<td class="sub">
+										VE-1252: Bloodslip Digitisation - Save/retrieve form data + dB table reference data					</td>
+					<td>
+					<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154235">TC029_To verify that when patient has multiple phone numbers, its fetched correctly and displayed in Blood Request Details screen.</a>
+				</td>
+												<td class="sub">
+							Dhruv M.					</td>
+																		<td class="sub">
+					</td>
+		<td><span class="statusBox" style="background: #65bb63; color: #ffffff">Passed</span></td>
+			</tr>
+													<tr class="odd">
+								<td class="id">
+							<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154236">T154236</a>
+					</td>
+							<td class="sub">
+										VE-1252: Bloodslip Digitisation - Save/retrieve form data + dB table reference data					</td>
+					<td>
+					<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154236">TC030_To verify that Medicare Number and its details are not shown in Blood Slip Report screen if Medicare Number is entered but Medicare Patient checkbox is unchecked.</a>
+				</td>
+												<td class="sub">
+							Dhruv M.					</td>
+																																												<td class="sub">
+																									<a target="_blank" href="http://jira.virt.com.au/browse/VE-1292">VE-1292</a>									</td>
+		<td><span class="statusBox" style="background: #65bb63; color: #ffffff">Passed</span></td>
+			</tr>
+													<tr class="even">
+								<td class="id">
+							<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154237">T154237</a>
+					</td>
+							<td class="sub">
+										VE-1252: Bloodslip Digitisation - Save/retrieve form data + dB table reference data					</td>
+					<td>
+					<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154237">TC031_To verify that Medicare Number and its details are shown in Blood Slip Report screen if Medicare Number is entered but its expired.</a>
+				</td>
+												<td class="sub">
+							Dhruv M.					</td>
+																																												<td class="sub">
+																									<a target="_blank" href="http://jira.virt.com.au/browse/VE-1292">VE-1292</a>									</td>
+		<td><span class="statusBox" style="background: #65bb63; color: #ffffff">Passed</span></td>
+			</tr>
+													<tr class="odd">
+								<td class="id">
+							<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154238">T154238</a>
+					</td>
+							<td class="sub">
+										VE-1252: Bloodslip Digitisation - Save/retrieve form data + dB table reference data					</td>
+					<td>
+					<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154238">TC032_To verify that 2 fields, Last Update By and Last Update On fields appear on the Blood Request Details window - Read only fields and shows the name of the logged in user and date timestamp of who and when clicked Prepare button.</a>
+				</td>
+												<td class="sub">
+							Dhruv M.					</td>
+																																												<td class="sub">
+																									<a target="_blank" href="http://jira.virt.com.au/browse/VE-1305">VE-1305</a>									</td>
+		<td><span class="statusBox" style="background: #65bb63; color: #ffffff">Passed</span></td>
+			</tr>
+													<tr class="even">
+								<td class="id">
+							<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154240">T154240</a>
+					</td>
+							<td class="sub">
+										VE-1252: Bloodslip Digitisation - Save/retrieve form data + dB table reference data					</td>
+					<td>
+					<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154240">TC033_To verify that when patient has different treatment centre and clinician at patient/treatment levels, only treatment level details are displayed in Blood Request Details screen.</a>
+				</td>
+												<td class="sub">
+							Dhruv M.					</td>
+																																												<td class="sub">
+																									<a target="_blank" href="http://jira.virt.com.au/browse/VE-1290">VE-1290</a>									</td>
+		<td><span class="statusBox" style="background: #65bb63; color: #ffffff">Passed</span></td>
+			</tr>
+													<tr class="odd">
+								<td class="id">
+							<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154242">T154242</a>
+					</td>
+							<td class="sub">
+										VE-1252: Bloodslip Digitisation - Save/retrieve form data + dB table reference data					</td>
+					<td>
+					<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154242">TC034_To verify that when patient has an Inactive Treatment Clinician and Centre for Historical treatments, they still appear correctly in Blood Request Details screen.</a>
+				</td>
+												<td class="sub">
+							Dhruv M.					</td>
+																																												<td class="sub">
+																									<a target="_blank" href="http://jira.virt.com.au/browse/VE-1310">VE-1310</a>									</td>
+		<td><span class="statusBox" style="background: #65bb63; color: #ffffff">Passed</span></td>
+			</tr>
+													<tr class="even">
+								<td class="id">
+							<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154244">T154244</a>
+					</td>
+							<td class="sub">
+										VE-1252: Bloodslip Digitisation - Save/retrieve form data + dB table reference data					</td>
+					<td>
+					<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154244">TC035_To verify that when user edits Patient&#039;s Medicare Status in VPS and check it gets updated in Blood Request Details window.</a>
+				</td>
+												<td class="sub">
+							Dhruv M.					</td>
+																																												<td class="sub">
+																									<a target="_blank" href="http://jira.virt.com.au/browse/VE-1292">VE-1292</a>									</td>
+		<td><span class="statusBox" style="background: #65bb63; color: #ffffff">Passed</span></td>
+			</tr>
+			</table>									
+																											<h2>
+				VE-1251: Bloodslip Digitisation - Client changes / new button and validation							</h2>
+						
+		<h3><span class="chapter">1.</span>
+	VE-1251: Bloodslip Digitisation - Client changes / new button and validation	<span class="secondary">(26)</span>
+	</h3>
+				<table class="grid">
+	<colgroup>
+					<col style="width: 75px"></col>
+					<col style="width: 125px"></col>
+					<col></col>
+					<col style="width: 125px"></col>
+					<col style="width: 125px"></col>
+		<col style="width: 125px"></col>	</colgroup>
+	<tr class="header">
+					<th>ID</th>
+				<th>Section</th>
+				<th>Title</th>
+				<th>Tested By</th>
+				<th>Defects All</th>
+	<th>Status</th>	</tr>
+											<tr class="odd">
+								<td class="id">
+							<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154125">T154125</a>
+					</td>
+							<td class="sub">
+										VE-1251: Bloodslip Digitisation - Client changes / new button and validation					</td>
+					<td>
+					<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154125">TC001_To verify the button, &quot;Generate Blood Slip&quot; appears and is enabled in the Treatment Diary screen when user selects a confirmed Blood Collection (Treatment) with Procedure Status as Performed or Not Performed or Results Confirmed.</a>
+				</td>
+												<td class="sub">
+							Dhruv M.					</td>
+																		<td class="sub">
+					</td>
+		<td><span class="statusBox" style="background: #65bb63; color: #ffffff">Passed</span></td>
+			</tr>
+													<tr class="even">
+								<td class="id">
+							<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154126">T154126</a>
+					</td>
+							<td class="sub">
+										VE-1251: Bloodslip Digitisation - Client changes / new button and validation					</td>
+					<td>
+					<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154126">TC002_To verify the button, &quot;Generate Blood Slip&quot; appears and is enabled in the Treatment Diary screen when user selects a confirmed Blood Collection (Pregnancy) appointment with Procedure Status as Performed or Not Performed or Results Confirmed.</a>
+				</td>
+												<td class="sub">
+							Dhruv M.					</td>
+																		<td class="sub">
+					</td>
+		<td><span class="statusBox" style="background: #65bb63; color: #ffffff">Passed</span></td>
+			</tr>
+													<tr class="odd">
+								<td class="id">
+							<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154127">T154127</a>
+					</td>
+							<td class="sub">
+										VE-1251: Bloodslip Digitisation - Client changes / new button and validation					</td>
+					<td>
+					<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154127">TC003_To verify the button, &quot;Generate Blood Slip&quot; appears and is enabled in the Treatment Diary screen when user selects a confirmed Blood Collection(Repeat Beta) appointment with Procedure Status as Performed or Not Performed or Results Confirmed.</a>
+				</td>
+												<td class="sub">
+							Dhruv M.					</td>
+																		<td class="sub">
+					</td>
+		<td><span class="statusBox" style="background: #65bb63; color: #ffffff">Passed</span></td>
+			</tr>
+													<tr class="even">
+								<td class="id">
+							<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154128">T154128</a>
+					</td>
+							<td class="sub">
+										VE-1251: Bloodslip Digitisation - Client changes / new button and validation					</td>
+					<td>
+					<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154128">TC004_To verify the UI, Look and Feel, Style and placement of the button, &quot;Generate Blood Slip&quot; is as per requirements and existing VPS library.</a>
+				</td>
+												<td class="sub">
+							Dhruv M.					</td>
+																		<td class="sub">
+					</td>
+		<td><span class="statusBox" style="background: #65bb63; color: #ffffff">Passed</span></td>
+			</tr>
+													<tr class="odd">
+								<td class="id">
+							<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154129">T154129</a>
+					</td>
+							<td class="sub">
+										VE-1251: Bloodslip Digitisation - Client changes / new button and validation					</td>
+					<td>
+					<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154129">TC005_To verify the button, &quot;Generate Blood Slip&quot; appears but is disabled in the Treatment Diary screen when user selects a tentative or cancelled Blood Collection (Treatment) appointment.</a>
+				</td>
+												<td class="sub">
+							Dhruv M.					</td>
+																		<td class="sub">
+					</td>
+		<td><span class="statusBox" style="background: #65bb63; color: #ffffff">Passed</span></td>
+			</tr>
+													<tr class="even">
+								<td class="id">
+							<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154130">T154130</a>
+					</td>
+							<td class="sub">
+										VE-1251: Bloodslip Digitisation - Client changes / new button and validation					</td>
+					<td>
+					<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154130">TC006_To verify the button, &quot;Generate Blood Slip&quot; appears but is disabled in the Treatment Diary screen when user selects a tentative or cancelled Blood Collection (Pregnancy) appointment.</a>
+				</td>
+												<td class="sub">
+							Dhruv M.					</td>
+																		<td class="sub">
+					</td>
+		<td><span class="statusBox" style="background: #65bb63; color: #ffffff">Passed</span></td>
+			</tr>
+													<tr class="odd">
+								<td class="id">
+							<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154131">T154131</a>
+					</td>
+							<td class="sub">
+										VE-1251: Bloodslip Digitisation - Client changes / new button and validation					</td>
+					<td>
+					<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154131">TC007_To verify the button, &quot;Generate Blood Slip&quot; appears but is disabled in the Treatment Diary screen when user selects a tentative or cancelled Blood Collection (Repeat Beta) appointment.</a>
+				</td>
+												<td class="sub">
+							Dhruv M.					</td>
+																		<td class="sub">
+					</td>
+		<td><span class="statusBox" style="background: #65bb63; color: #ffffff">Passed</span></td>
+			</tr>
+													<tr class="even">
+								<td class="id">
+							<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154132">T154132</a>
+					</td>
+							<td class="sub">
+										VE-1251: Bloodslip Digitisation - Client changes / new button and validation					</td>
+					<td>
+					<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154132">TC008_To verify the button, &quot;Generate Blood Slip&quot; appears but is disabled in the Treatment Diary screen when user selects other appointments of Session Type including Blood Collection other than Treatment, Pregnancy and Repeat Beta.</a>
+				</td>
+												<td class="sub">
+							Dhruv M.					</td>
+																		<td class="sub">
+					</td>
+		<td><span class="statusBox" style="background: #65bb63; color: #ffffff">Passed</span></td>
+			</tr>
+													<tr class="odd">
+								<td class="id">
+							<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154133">T154133</a>
+					</td>
+							<td class="sub">
+										VE-1251: Bloodslip Digitisation - Client changes / new button and validation					</td>
+					<td>
+					<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154133">TC009_To verify the button, &quot;Generate Blood Slip&quot; appears but is disabled in the Treatment Diary screen when user selects a appointment of other types, such as Milestone, Procedure, Test, Follow Up.</a>
+				</td>
+												<td class="sub">
+							Dhruv M.					</td>
+																		<td class="sub">
+					</td>
+		<td><span class="statusBox" style="background: #65bb63; color: #ffffff">Passed</span></td>
+			</tr>
+													<tr class="even">
+								<td class="id">
+							<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154134">T154134</a>
+					</td>
+							<td class="sub">
+										VE-1251: Bloodslip Digitisation - Client changes / new button and validation					</td>
+					<td>
+					<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154134">TC010_To verify the button, &quot;Generate Blood Slip&quot;  is enabled in the Treatment Diary when user selects a confirmed Blood Collection (Treatment) or (Pregnancy) or (Repeat Beta) but treatment status is Proposed, Cancelled, Completed, Deleted.</a>
+				</td>
+												<td class="sub">
+							Dhruv M.					</td>
+																		<td class="sub">
+					</td>
+		<td><span class="statusBox" style="background: #65bb63; color: #ffffff">Passed</span></td>
+			</tr>
+													<tr class="odd">
+								<td class="id">
+							<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154135">T154135</a>
+					</td>
+							<td class="sub">
+										VE-1251: Bloodslip Digitisation - Client changes / new button and validation					</td>
+					<td>
+					<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154135">TC011_To verify when user clicks on the button, &quot;Generate Blood Slip&quot;, the &quot;Blood Request Details&quot; window opens successfully.</a>
+				</td>
+												<td class="sub">
+							Dhruv M.					</td>
+																		<td class="sub">
+					</td>
+		<td><span class="statusBox" style="background: #65bb63; color: #ffffff">Passed</span></td>
+			</tr>
+													<tr class="even">
+								<td class="id">
+							<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154136">T154136</a>
+					</td>
+							<td class="sub">
+										VE-1251: Bloodslip Digitisation - Client changes / new button and validation					</td>
+					<td>
+					<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154136">TC012_To verify the button, &quot;Generate Blood Slip&quot; is enabled in the Treatment Diary when user selects a confirmed Blood Collection (Treatment) or (Pregnancy) or (Repeat Beta) for different types of treatments.</a>
+				</td>
+												<td class="sub">
+							Dhruv M.					</td>
+																		<td class="sub">
+					</td>
+		<td><span class="statusBox" style="background: #65bb63; color: #ffffff">Passed</span></td>
+			</tr>
+													<tr class="odd">
+								<td class="id">
+							<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154137">T154137</a>
+					</td>
+							<td class="sub">
+										VE-1251: Bloodslip Digitisation - Client changes / new button and validation					</td>
+					<td>
+					<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154137">TC013_To verify the button, &quot;Generate Blood Slip&quot; is hidden in the Treatment Diary  when user selects a confirmed Blood Collection (Treatment) or (Pregnancy) or (Repeat Beta) for different types of treatments in other DEV states apart from VIC.</a>
+				</td>
+												<td class="sub">
+							Dhruv M.					</td>
+																		<td class="sub">
+					</td>
+		<td><span class="statusBox" style="background: #65bb63; color: #ffffff">Passed</span></td>
+			</tr>
+													<tr class="even">
+								<td class="id">
+							<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154138">T154138</a>
+					</td>
+							<td class="sub">
+										VE-1251: Bloodslip Digitisation - Client changes / new button and validation					</td>
+					<td>
+					<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154138">TC014_To verify the button, &quot;Generate Blood Slip&quot; is hidden in the Treatment Diary when user selects a tentative/cancelled Blood Collection (Treatment) or (Pregnancy) or (Repeat Beta) for different treatments in other DEV states apart from VIC.</a>
+				</td>
+												<td class="sub">
+							Dhruv M.					</td>
+																		<td class="sub">
+					</td>
+		<td><span class="statusBox" style="background: #65bb63; color: #ffffff">Passed</span></td>
+			</tr>
+													<tr class="odd">
+								<td class="id">
+							<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154139">T154139</a>
+					</td>
+							<td class="sub">
+										VE-1251: Bloodslip Digitisation - Client changes / new button and validation					</td>
+					<td>
+					<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154139">TC015_To verify the button, &quot;Generate Blood Slip&quot; is hidden in the Treatment Diary when user selects Blood Collection Appts(apart from Treatment,Pregnancy,Repeat Beta) for different types of treatments in DEV states apart from VIC.</a>
+				</td>
+												<td class="sub">
+							Dhruv M.					</td>
+																		<td class="sub">
+					</td>
+		<td><span class="statusBox" style="background: #65bb63; color: #ffffff">Passed</span></td>
+			</tr>
+													<tr class="even">
+								<td class="id">
+							<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154140">T154140</a>
+					</td>
+							<td class="sub">
+										VE-1251: Bloodslip Digitisation - Client changes / new button and validation					</td>
+					<td>
+					<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154140">TC016_To verify the button, &quot;Generate Blood Slip&quot; is hidden in the Treatment Diary when user selects other appts types(apart from Blood Collection) for different types of treatments in states other than VIC.</a>
+				</td>
+												<td class="sub">
+							Dhruv M.					</td>
+																		<td class="sub">
+					</td>
+		<td><span class="statusBox" style="background: #65bb63; color: #ffffff">Passed</span></td>
+			</tr>
+													<tr class="odd">
+								<td class="id">
+							<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154141">T154141</a>
+					</td>
+							<td class="sub">
+										VE-1251: Bloodslip Digitisation - Client changes / new button and validation					</td>
+					<td>
+					<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154141">TC0017_To verify the button, &quot;Generate Blood Slip&quot; appears and is enabled in the Treatment Diary screen when user creates a new adhoc confirmed Blood Collection (Treatment) with Procedure Status as Performed or Not Performed.</a>
+				</td>
+												<td class="sub">
+							Dhruv M.					</td>
+																		<td class="sub">
+					</td>
+		<td><span class="statusBox" style="background: #65bb63; color: #ffffff">Passed</span></td>
+			</tr>
+													<tr class="even">
+								<td class="id">
+							<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154142">T154142</a>
+					</td>
+							<td class="sub">
+										VE-1251: Bloodslip Digitisation - Client changes / new button and validation					</td>
+					<td>
+					<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154142">TC0018_To verify the button, &quot;Generate Blood Slip&quot; appears and is enabled in the Treatment Diary screen when user creates a new adhoc confirmed Blood Collection (Pregnancy) with Procedure Status as Performed or Not Performed.</a>
+				</td>
+												<td class="sub">
+							Dhruv M.					</td>
+																		<td class="sub">
+					</td>
+		<td><span class="statusBox" style="background: #65bb63; color: #ffffff">Passed</span></td>
+			</tr>
+													<tr class="odd">
+								<td class="id">
+							<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154143">T154143</a>
+					</td>
+							<td class="sub">
+										VE-1251: Bloodslip Digitisation - Client changes / new button and validation					</td>
+					<td>
+					<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154143">TC0019_To verify the button, &quot;Generate Blood Slip&quot; appears and is enabled in the Treatment Diary screen when user creates a new adhoc confirmed Blood Collection (Repeat Beta) with Procedure Status as Performed or Not Performed.</a>
+				</td>
+												<td class="sub">
+							Dhruv M.					</td>
+																		<td class="sub">
+					</td>
+		<td><span class="statusBox" style="background: #65bb63; color: #ffffff">Passed</span></td>
+			</tr>
+													<tr class="even">
+								<td class="id">
+							<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154144">T154144</a>
+					</td>
+							<td class="sub">
+										VE-1251: Bloodslip Digitisation - Client changes / new button and validation					</td>
+					<td>
+					<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154144">TC0020_To verify the button, &quot;Generate Blood Slip&quot; appears and is enabled in the Treatment Diary screen when user creates a automated confirmed Blood Collection (Treatment) as part of schedule.</a>
+				</td>
+												<td class="sub">
+							Dhruv M.					</td>
+																																												<td class="sub">
+																									<a target="_blank" href="http://jira.virt.com.au/browse/VE-1286">VE-1286</a>									</td>
+		<td><span class="statusBox" style="background: #65bb63; color: #ffffff">Passed</span></td>
+			</tr>
+													<tr class="odd">
+								<td class="id">
+							<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154145">T154145</a>
+					</td>
+							<td class="sub">
+										VE-1251: Bloodslip Digitisation - Client changes / new button and validation					</td>
+					<td>
+					<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154145">TC0021_To verify the button, &quot;Generate Blood Slip&quot; appears and is enabled in the Treatment Diary screen when user creates a automated confirmed Blood Collection (Pregnancy) as part of schedule.</a>
+				</td>
+												<td class="sub">
+							Dhruv M.					</td>
+																		<td class="sub">
+					</td>
+		<td><span class="statusBox" style="background: #65bb63; color: #ffffff">Passed</span></td>
+			</tr>
+													<tr class="even">
+								<td class="id">
+							<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154146">T154146</a>
+					</td>
+							<td class="sub">
+										VE-1251: Bloodslip Digitisation - Client changes / new button and validation					</td>
+					<td>
+					<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154146">TC0022_To verify the button, &quot;Generate Blood Slip&quot; appears and is enabled in the Treatment Diary screen when user creates a automated confirmed Blood Collection (Repeat Beta) as part of schedule.</a>
+				</td>
+												<td class="sub">
+							Dhruv M.					</td>
+																		<td class="sub">
+					</td>
+		<td><span class="statusBox" style="background: #65bb63; color: #ffffff">Passed</span></td>
+			</tr>
+													<tr class="odd">
+								<td class="id">
+							<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154147">T154147</a>
+					</td>
+							<td class="sub">
+										VE-1251: Bloodslip Digitisation - Client changes / new button and validation					</td>
+					<td>
+					<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154147">TC0023_To verify the button, &quot;Generate Blood Slip&quot; goes disabled and enabled when user confirms the Procedure Status but unconfirms it again for a Blood Collection(Treatment) appt.</a>
+				</td>
+												<td class="sub">
+							Dhruv M.					</td>
+																		<td class="sub">
+					</td>
+		<td><span class="statusBox" style="background: #65bb63; color: #ffffff">Passed</span></td>
+			</tr>
+													<tr class="even">
+								<td class="id">
+							<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154148">T154148</a>
+					</td>
+							<td class="sub">
+										VE-1251: Bloodslip Digitisation - Client changes / new button and validation					</td>
+					<td>
+					<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154148">TC0024_To verify the button, &quot;Generate Blood Slip&quot; goes disabled and enabled when user confirms the Procedure Status but unconfirms it again for a Blood Collection(Pregnancy) appt.</a>
+				</td>
+												<td class="sub">
+							Dhruv M.					</td>
+																		<td class="sub">
+					</td>
+		<td><span class="statusBox" style="background: #65bb63; color: #ffffff">Passed</span></td>
+			</tr>
+													<tr class="odd">
+								<td class="id">
+							<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154149">T154149</a>
+					</td>
+							<td class="sub">
+										VE-1251: Bloodslip Digitisation - Client changes / new button and validation					</td>
+					<td>
+					<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154149">TC0025_To verify the button, &quot;Generate Blood Slip&quot; goes disabled and enabled when user confirms the Procedure Status but unconfirms it again for a Blood Collection(Repeat Beta) appt.</a>
+				</td>
+												<td class="sub">
+							Dhruv M.					</td>
+																		<td class="sub">
+					</td>
+		<td><span class="statusBox" style="background: #65bb63; color: #ffffff">Passed</span></td>
+			</tr>
+													<tr class="even">
+								<td class="id">
+							<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154150">T154150</a>
+					</td>
+							<td class="sub">
+										VE-1251: Bloodslip Digitisation - Client changes / new button and validation					</td>
+					<td>
+					<a target="_top" href="http://au-app076/testrail/index.php?/tests/view/154150">TC026_To verify the button, &quot;Generate Blood Slip&quot; when user switches the appt status for Blood Collection(Treatment) or (Repeat Beta) or (Pregnancy) using Admin tools.</a>
+				</td>
+												<td class="sub">
+							Dhruv M.					</td>
+																		<td class="sub">
+					</td>
+		<td><span class="statusBox" style="background: #65bb63; color: #ffffff">Passed</span></td>
+			</tr>
+			</table>									
+																
+<div id="footer">
+	<p class="comment bottom">Generated with TestRail <a target="_top" href="http://www.gurock.com/testrail/">test management</a> software &ndash; 7.0.2.1016<br />
+		Report: Runs (Summary), by Gurock Software (Version 1)</p>
+</div>
+
+<!--
+{
+	"runs_suites_include":"2",
+	"runs_suites_ids":[253],
+	"runs_filters":{
+	"mode":"1",
+	"filters":{
+	"runs:plan_id":{
+	"values":[1781],
+	"type_id":4
+}
+}
+},
+	"runs_include":"2",
+	"runs_ids":[1783,1782],
+	"runs_limit":25,
+	"activities_daterange":"5",
+	"activities_daterange_from":null,
+	"activities_daterange_to":null,
+	"activities_statuses_include":"1",
+	"activities_statuses_ids":null,
+	"activities_limit":100,
+	"tests_filters":null,
+	"tests_columns":{
+	"tests:id":75,
+	"cases:section_id":125,
+	"cases:title":0,
+	"tests:tested_by":125,
+	"tests:defects_all":125
+},
+	"tests_limit":100,
+	"content_hide_links":false,
+	"status_include":true,
+	"activities_include":false,
+	"progress_include":false,
+	"tests_include":true
+}-->
+<!--
+{
+	"name":"Blood Slip Digitisation_Testing Progress_%datetime%",
+	"description":null,
+	"access":"1",
+	"schedule_now":true,
+	"schedule_on_demand_via_api":false,
+	"schedule_later":false,
+	"schedule_interval":"1",
+	"schedule_weekday":1,
+	"schedule_day":1,
+	"schedule_hour":8,
+	"notify_user":true,
+	"notify_link":false,
+	"notify_link_recipients":null,
+	"notify_attachment":true,
+	"notify_attachment_recipients":"dhruv.malik@virtushealth.com.au",
+	"notify_attachment_html_format":false,
+	"notify_attachment_pdf_format":true
+}-->
+
+</div>
+
+
+<script type="text/javascript">
+$(document).ready(function()
+{
+	if (parent && parent.showReport)
+	{
+		parent.showReport();
+	}
+});
+</script>
+
+</body>
+</html>
